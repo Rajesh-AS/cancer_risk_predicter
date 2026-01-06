@@ -11,25 +11,22 @@ from sklearn.metrics import accuracy_score
 # -------------------------
 df = pd.read_csv("cancer_data.csv")
 
-
-# Encode target column
-df['diagnosis'] = df['diagnosis'].map({'M': 1, 'B': 0})
-
-# Split features & target
-X = df.drop('diagnosis', axis=1)
-y = df['diagnosis']
+# Target column must be RISK (0 = Low, 1 = High)
+X = df.drop("risk", axis=1)
+y = df["risk"]
 
 # Train-test split
 X_train, X_test, y_train, y_test = train_test_split(
-    X, y, test_size=0.2, random_state=42
+    X, y, test_size=0.2, random_state=42, stratify=y
 )
 
 # -------------------------
 # Train Random Forest Model
 # -------------------------
 model = RandomForestClassifier(
-    n_estimators=200,
-    random_state=42
+    n_estimators=300,
+    random_state=42,
+    class_weight="balanced"
 )
 
 model.fit(X_train, y_train)
@@ -37,7 +34,6 @@ model.fit(X_train, y_train)
 # Evaluate
 y_pred = model.predict(X_test)
 accuracy = accuracy_score(y_test, y_pred)
-
 print(f"Model Accuracy: {accuracy:.2f}")
 
 # -------------------------
@@ -46,4 +42,4 @@ print(f"Model Accuracy: {accuracy:.2f}")
 os.makedirs("models", exist_ok=True)
 joblib.dump(model, "models/cancer_model.pkl")
 
-print("✅ Model saved successfully")
+print("✅ Cancer risk model saved successfully")
