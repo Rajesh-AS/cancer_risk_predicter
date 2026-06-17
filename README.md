@@ -4,7 +4,7 @@ An AI-powered Machine Learning application that predicts an individual's cancer 
 
 ## 🚀 Live Demo
 
-🔗 [Add your Streamlit deployment link here](https://cancerriskpredicter-gfsjug3mdgbzboyrssgzgu.streamlit.app/)
+🔗 [Streamlit deployment link here](https://cancerriskpredicter-gfsjug3mdgbzboyrssgzgu.streamlit.app/)
 
 ## 📌 Project Overview
 
